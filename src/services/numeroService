@@ -1,0 +1,37 @@
+
+const dao = require('../dao/numerosDao');
+const Numero = require('../models/Numero')
+
+/* Creo el service */
+class NumerosService {
+   /* agregar numero. */
+  async agregarNumero(valor) {
+    const numero = new Numero(valor);
+    /* Llamo al guardar numero de dao. */
+    await dao.guardarNumero(numero);
+    return numero;
+  }
+
+  async obtenerTodos() {
+    /* llamo al dao.getTodos. */
+    return dao.getTodos();
+  }
+
+  async obtenerPromedio() {
+    /* llamo al dao.getPromedio */
+    return dao.getPromedio();
+  }
+
+  async obtenerMinMax() {
+    /* LLamo al dao.getMinMax */
+    return dao.getMinMax();
+  }
+
+  async obtenerCantidad() {
+    /* llamo al dao.getCantidad. */
+    return dao.getCantidad();
+  }
+}
+
+/* exporto. */
+module.exports = new NumerosService();
